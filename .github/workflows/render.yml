@@ -1,14 +1,45 @@
 name: render
-# Renders the whole tutorial (3:26, voice + SFX mixed in) on one GitHub machine. Actions tab -> render -> Run workflow.
+# Renders the tutorial in parallel slices (one GitHub machine each), then joins them and lays the -14 LUFS mix under it.
+# Every push to main renders; or Actions tab -> render -> Run workflow.
 on:
   workflow_dispatch:
+    inputs:
+      slice:
+        description: "Seconds per slice"
+        default: "15"
   push:
     branches: [main]
 
 jobs:
-  render:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      slices: ${{ steps.p.outputs.slices }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - "${{ inputs.slice || '15' }}" >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, re, sys
+          html = open("index.html", encoding="utf-8").read()
+          dur = float(re.search(r'data-composition-id="main"[^>]*data-duration="([\d.]+)"', html).group(1))
+          step, fps = float(sys.argv[1]), 30
+          frames, per = round(dur * fps), round(step * fps)
+          out, f, i = [], 0, 0
+          while f < frames:
+              g = min(f + per, frames)
+              out.append({"n": f"{i:02d}", "s": f"{f / fps:.4f}", "e": f"{g / fps:.4f}"}); f, i = g, i + 1
+          print("slices=" + json.dumps(out))
+          EOF
+
+  slice:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sl: ${{ fromJSON(needs.plan.outputs.slices) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,10 +47,40 @@ jobs:
           node-version: 22
       - name: ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: slice project ${{ matrix.sl.n }} (${{ matrix.sl.s }}-${{ matrix.sl.e }} s)
+        run: python3 tools/make_slice.py ${{ matrix.sl.s }} ${{ matrix.sl.e }}
       - name: render
         run: |
-          npx -y hyperframes@0.9.69 render . -o "$PWD/pb-tutorial.mp4" -f 30 --quality delivery --no-browser-gpu
-          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact pb-tutorial.mp4
+          npx -y hyperframes@0.9.69 render . -o "$PWD/slice_${{ matrix.sl.n }}.mp4" -f 30 --quality delivery \
+            --no-browser-gpu --start ${{ matrix.sl.s }} --end ${{ matrix.sl.e }}
+          ffprobe -v error -count_frames -show_entries stream=codec_name,nb_read_frames -of compact slice_*.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slice_${{ matrix.sl.n }}
+          path: slice_*.mp4
+          compression-level: 0
+          retention-days: 3
+
+  join:
+    needs: slice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slice_*
+          merge-multiple: true
+          path: slices
+      - name: join video, mix audio
+        run: |
+          ls slices
+          for f in slices/slice_*.mp4; do echo "file '$PWD/$f'"; done | sort > list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4
+          python3 tools/mix_audio.py mix.m4a
+          ffmpeg -v error -y -i video.mp4 -i mix.m4a -map 0:v -map 1:a -c copy -shortest -movflags +faststart pb-tutorial.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,nb_frames -of compact pb-tutorial.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: pb-tutorial

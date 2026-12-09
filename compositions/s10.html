@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Poppins', sans-serif; color: var(--text); }
+    /* ghost chapter numeral (kallaway t1.section.numeral) */
+    .num { position: absolute; left: 40px; top: 10px; font: 800 560px/1 'Poppins', sans-serif; letter-spacing: -0.06em;
+            background: linear-gradient(170deg, rgba(55,189,248,0.26) 0%, rgba(55,189,248,0.07) 55%, transparent 80%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 60px rgba(55,189,248,0.28)); }
+    /* frosted glass panel (kallaway t2.label.callout / glass surface system) */
+    .col { position: absolute; left: 100px; top: 170px; width: 900px; padding: 44px 48px 48px;
+            background: var(--glass-bg-dark); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            border: 1.5px solid var(--glass-border); border-top-color: var(--glass-hi); border-radius: var(--radius);
+            box-shadow: var(--glass-shadow), 0 0 0 1px rgba(55,189,248,0.08); overflow: hidden; }
+    .col::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+            background: linear-gradient(90deg, transparent 0%, rgba(55,189,248,0.7) 40%, rgba(55,189,248,0.7) 60%, transparent 100%);
+            box-shadow: 0 0 12px rgba(55,189,248,0.5); }
+    .chip { font: 700 28px 'Space Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); text-shadow: var(--glow-accent-sm); }
+    .head { margin-top: 14px; font-size: 76px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; color: var(--white); text-shadow: var(--textglow); }
+    .bar { margin-top: 22px; width: 160px; height: 2px; border-radius: 1px; transform-origin: left center;
+            background: linear-gradient(90deg, var(--accent) 0%, rgba(55,189,248,0) 100%); box-shadow: 0 0 12px rgba(55,189,248,0.6); }
+    .pts { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+    .pt { display: flex; align-items: center; gap: 22px; font-size: 36px; font-weight: 600; line-height: 1.3; color: var(--text);
+           padding: 8px 16px 8px 8px; border-radius: 18px; border: 1.5px solid transparent; }
+    /* glowing number badge (kallaway t1.overview.steps) */
+    .pt .dot { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(55,189,248,0.75);
+                background: rgba(55,189,248,0.10); box-shadow: 0 0 18px rgba(55,189,248,0.45), inset 0 1px 0 rgba(255,255,255,0.2);
+                display: flex; align-items: center; justify-content: center; font: 700 28px 'Space Mono', monospace; color: var(--accent); text-shadow: var(--textglow-accent); }
+    .pt.hl { background: rgba(55,189,248,0.10); border-color: rgba(55,189,248,0.5); box-shadow: 0 0 24px rgba(55,189,248,0.18); }
+    .pt.hl .tx { color: var(--white); text-shadow: var(--textglow-accent); }
+    .pt.warn { background: rgba(245,216,42,0.08); border-color: rgba(245,216,42,0.55); }
+    .pt.warn .dot { border-color: rgba(245,216,42,0.8); background: rgba(245,216,42,0.10); color: var(--accent-2); box-shadow: 0 0 18px rgba(245,216,42,0.4); text-shadow: none; }
+</style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <div class="col" id="s10-col">
+      <div class="chip" id="s10-chip">आपकी बारी</div>
+      <div class="head" id="s10-head">Telegram group</div>
+      <div class="bar" id="s10-bar"></div>
+      <div class="pts">
+        <div class="pt hl" id="s10-p0"><span class="dot">1</span><span class="tx">Home पर “Telegram group से जुड़ें”</span></div>
+        <div class="pt " id="s10-p1"><span class="dot">2</span><span class="tx">दिक्कत या नया feature: वहाँ बताएँ</span></div>
+        <div class="pt " id="s10-p2"><span class="dot">3</span><span class="tx">अपना बनाया video भी भेजें</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s10-col", { opacity: 0, x: -60, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: "back.out(1.4)" }, 0.05);
+    tl.fromTo("#s10-chip", { opacity: 0, x: -24, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s10-head", { opacity: 0, y: 30, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power4.out" }, 0.4);
+    tl.fromTo("#s10-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.75);
+    tl.fromTo("#s10-p0", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 2.20);
+    tl.fromTo("#s10-p1", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 2.20);
+    tl.to("#s10-p0", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 2.20);
+    tl.fromTo("#s10-p2", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 9.07);
+    tl.to("#s10-p1", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 9.07);
+    tl.to("#s10-col", { opacity: 0, scale: 0.97, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 11.34);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

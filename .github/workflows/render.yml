@@ -1,0 +1,28 @@
+name: render
+# Renders the whole tutorial (3:26, voice + SFX mixed in) on one GitHub machine. Actions tab -> render -> Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: render
+        run: |
+          npx -y hyperframes@0.9.69 render . -o "$PWD/pb-tutorial.mp4" -f 30 --quality delivery --no-browser-gpu
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact pb-tutorial.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pb-tutorial
+          path: pb-tutorial.mp4
+          compression-level: 0
+          retention-days: 7

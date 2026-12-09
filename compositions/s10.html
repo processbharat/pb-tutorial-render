@@ -32,13 +32,14 @@
 </style>
   <div id="root" data-composition-id="s10" data-width="1920" data-height="1080" data-layout-allow-overflow>
     <div class="col" id="s10-col">
-      <div class="chip" id="s10-chip">आपकी बारी</div>
-      <div class="head" id="s10-head">Telegram group</div>
+      <div class="chip" id="s10-chip">Share + Backup</div>
+      <div class="head" id="s10-head">Project share करें</div>
       <div class="bar" id="s10-bar"></div>
       <div class="pts">
-        <div class="pt hl" id="s10-p0"><span class="dot">1</span><span class="tx">Home पर “Telegram group से जुड़ें”</span></div>
-        <div class="pt " id="s10-p1"><span class="dot">2</span><span class="tx">दिक्कत या नया feature: वहाँ बताएँ</span></div>
-        <div class="pt " id="s10-p2"><span class="dot">3</span><span class="tx">अपना बनाया video भी भेजें</span></div>
+        <div class="pt " id="s10-p0"><span class="dot">1</span><span class="tx">Home पर हर video के आगे share button</span></div>
+        <div class="pt " id="s10-p1"><span class="dot">2</span><span class="tx">पूरा (voice के साथ) या template</span></div>
+        <div class="pt hl" id="s10-p2"><span class="dot">3</span><span class="tx">Backup रखें · WhatsApp / Telegram पर भेजें</span></div>
+        <div class="pt " id="s10-p3"><span class="dot">4</span><span class="tx">“Project file खोलें” से कहीं भी खोलें</span></div>
       </div>
     </div>
   </div>
@@ -48,12 +49,14 @@
     tl.fromTo("#s10-chip", { opacity: 0, x: -24, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.3);
     tl.fromTo("#s10-head", { opacity: 0, y: 30, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power4.out" }, 0.4);
     tl.fromTo("#s10-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.75);
-    tl.fromTo("#s10-p0", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 2.20);
-    tl.fromTo("#s10-p1", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 2.20);
-    tl.to("#s10-p0", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 2.20);
-    tl.fromTo("#s10-p2", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 9.07);
-    tl.to("#s10-p1", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 9.07);
-    tl.to("#s10-col", { opacity: 0, scale: 0.97, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 11.34);
+    tl.fromTo("#s10-p0", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 1.63);
+    tl.fromTo("#s10-p1", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 4.67);
+    tl.to("#s10-p0", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 4.67);
+    tl.fromTo("#s10-p2", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 10.67);
+    tl.to("#s10-p1", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 10.67);
+    tl.fromTo("#s10-p3", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 15.93);
+    tl.to("#s10-p2", { opacity: 0.55, duration: 0.4, ease: "power2.out" }, 15.93);
+    tl.to("#s10-col", { opacity: 0, scale: 0.97, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 20.40);
     window.__timelines["s10"] = tl;
   </script>
 </template>
